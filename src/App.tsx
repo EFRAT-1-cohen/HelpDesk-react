@@ -8,13 +8,12 @@ import { prefixer } from 'stylis';
 import { AppRoutes } from './routes';
 import { initializeDatabase } from './utils/initializeDatabase';
 
-// יצירת cache עבור RTL
+
 const cacheRtl = createCache({
   key: 'muirtl',
   stylisPlugins: [prefixer, rtlPlugin],
 });
 
-// יצירת ערכת נושא (Theme) בעברית
 const theme = createTheme({
   direction: 'rtl',
   palette: {
@@ -34,11 +33,9 @@ function App() {
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
-    // אתחול פעם אחת בעליית האפליקציה
     const init = async () => {
       const token = localStorage.getItem('token');
       if (token) {
-        // רק אם יש משתמש מחובר
         await initializeDatabase();
       }
       setIsInitialized(true);
@@ -47,7 +44,7 @@ function App() {
   }, []);
 
   if (!isInitialized) {
-    return null; // או Loader
+    return null; 
   }
 
   return (

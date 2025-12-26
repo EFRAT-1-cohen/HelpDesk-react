@@ -2,7 +2,6 @@ import { createContext, useReducer, type ReactNode } from 'react';
 import { ticketsService } from '../services/ticketsService';
 import type { Ticket, Status, Priority } from '../types';
 
-// טיפוסים עבור ה-State
 interface TicketsState {
   tickets: Ticket[];
   statuses: Status[];
@@ -11,7 +10,6 @@ interface TicketsState {
   error: string | null;
 }
 
-// טיפוסים עבור ה-Actions
 type TicketsAction =
   | { type: 'FETCH_START' }
   | { type: 'FETCH_SUCCESS'; payload: { tickets: Ticket[]; statuses: Status[]; priorities: Priority[] } }
@@ -23,7 +21,6 @@ type TicketsAction =
   | { type: 'ADD_PRIORITY'; payload: Priority }
   | { type: 'CLEAR_TICKETS' };
 
-// המצב ההתחלתי
 const initialState: TicketsState = {
   tickets: [],
   statuses: [],
@@ -32,7 +29,6 @@ const initialState: TicketsState = {
   error: null,
 };
 
-// ה-Reducer - מנהל את כל השינויים ב-state
 function ticketsReducer(state: TicketsState, action: TicketsAction): TicketsState {
   switch (action.type) {
     case 'FETCH_START':
@@ -72,7 +68,6 @@ function ticketsReducer(state: TicketsState, action: TicketsAction): TicketsStat
   }
 }
 
-// טיפוס ה-Context
 interface TicketsContextType {
   tickets: Ticket[];
   statuses: Status[];
@@ -97,7 +92,6 @@ interface TicketsProviderProps {
 export function TicketsProvider({ children }: TicketsProviderProps) {
   const [state, dispatch] = useReducer(ticketsReducer, initialState);
 
-  // טעינת כל הטיקטים, סטטוסים ועדיפויות
   const fetchTickets = async () => {
     try {
       dispatch({ type: 'FETCH_START' });
@@ -112,38 +106,31 @@ export function TicketsProvider({ children }: TicketsProviderProps) {
     }
   };
 
-  // הוספת טיקט חדש
   const addTicket = async (data: { subject: string; description: string; priority_id?: number }): Promise<Ticket> => {
     const newTicket = await ticketsService.createTicket(data);
     dispatch({ type: 'ADD_TICKET', payload: newTicket });
     return newTicket;
   };
 
-  // עדכון טיקט
   const updateTicket = async (id: number, data: { status_id?: number; priority_id?: number; assigned_to?: number | null }) => {
     const updatedTicket = await ticketsService.updateTicket(id, data);
     dispatch({ type: 'UPDATE_TICKET', payload: updatedTicket });
   };
 
-  // מחיקת טיקט
   const deleteTicket = async (id: number) => {
     await ticketsService.deleteTicket(id);
     dispatch({ type: 'DELETE_TICKET', payload: id });
   };
-
-  // הוספת סטטוס חדש
   const addStatus = async (name: string) => {
     const newStatus = await ticketsService.createStatus(name);
     dispatch({ type: 'ADD_STATUS', payload: newStatus });
   };
 
-  // הוספת עדיפות חדשה
   const addPriority = async (name: string) => {
     const newPriority = await ticketsService.createPriority(name);
     dispatch({ type: 'ADD_PRIORITY', payload: newPriority });
   };
 
-  // ניקוי הטיקטים (בעת התנתקות)
   const clearTickets = () => {
     dispatch({ type: 'CLEAR_TICKETS' });
   };

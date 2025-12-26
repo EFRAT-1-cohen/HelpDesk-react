@@ -39,12 +39,10 @@ export function TicketView() {
     try {
       setIsLoading(true);
       
-      // אם אין טיקטים במצב הגלובלי, נטען אותם
       if (tickets.length === 0) {
         await fetchTickets();
       }
       
-      // טעינת פרטי הטיקט והתגובות
       const [ticketData, commentsData] = await Promise.all([
         ticketsService.getTicketById(Number(id)),
         ticketsService.getComments(Number(id)),
@@ -53,7 +51,6 @@ export function TicketView() {
       setTicket(ticketData);
       setComments(commentsData);
 
-      // טעינת רשימת הנציגים אם המשתמש יכול להקצות
       if (canAssign) {
         const agentsData = await usersService.getAgents();
         setAgents(agentsData);
@@ -107,7 +104,6 @@ export function TicketView() {
     try {
       await updateTicket(Number(id), data);
       
-      // עדכון הטיקט המקומי
       const updatedTicket = await ticketsService.getTicketById(Number(id));
       setTicket(updatedTicket);
       

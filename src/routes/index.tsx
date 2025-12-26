@@ -69,7 +69,6 @@ export function AppRoutes() {
     </ProtectedRoute>
   }
 />
-// דוחות וסטטיסטיקות
 <Route
   path="/reports"
   element={

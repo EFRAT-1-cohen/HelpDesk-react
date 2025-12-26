@@ -23,7 +23,6 @@ import { useTickets } from '../context/useTickets';
 export function Reports() {
   const { tickets, statuses, priorities, isLoading, fetchTickets } = useTickets();
 
-  // טעינת נתונים אם לא נטענו עדיין
   useEffect(() => {
     if (tickets.length === 0) {
       fetchTickets();

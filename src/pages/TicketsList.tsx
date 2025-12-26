@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Box, Typography, Button, Alert } from '@mui/material';
 import { Add } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
@@ -8,27 +8,23 @@ import { TicketCard } from '../components/tickets/TicketCard';
 import { TicketFilters } from '../components/tickets/TicketFilters';
 import { useTickets } from '../context/useTickets';
 import { useAuth } from '../context/useAuth';
-import type { Ticket } from '../types';
 
 export function TicketsList() {
   const { tickets, statuses, priorities, isLoading, error, fetchTickets } = useTickets();
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [filteredTickets, setFilteredTickets] = useState<Ticket[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectedPriority, setSelectedPriority] = useState('');
 
-  // טעינת נתונים בפעם הראשונה
   useEffect(() => {
     if (tickets.length === 0) {
       fetchTickets();
     }
   }, []);
 
-  // סינון הטיקטים
-  const filterTickets = useCallback(() => {
+  const filteredTickets = useMemo(() => {
     let filtered = [...tickets];
 
     if (searchTerm) {
@@ -51,12 +47,8 @@ export function TicketsList() {
       );
     }
 
-    setFilteredTickets(filtered);
+    return filtered;
   }, [tickets, searchTerm, selectedStatus, selectedPriority]);
-
-  useEffect(() => {
-    filterTickets();
-  }, [filterTickets]);
 
   if (isLoading) {
     return (

@@ -17,7 +17,7 @@ interface CreateTicketFormProps {
 export function CreateTicketForm({ onSubmit, priorities, isSubmitting }: CreateTicketFormProps) {
   const { register, handleSubmit, formState: { errors } } = useForm<CreateTicketFormData>({
     defaultValues: {
-      priority_id: 2, // medium by default
+      priority_id: 2, 
     }
   });
 

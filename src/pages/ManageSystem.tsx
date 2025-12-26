@@ -22,7 +22,6 @@ export function ManageSystem() {
   const [newStatusName, setNewStatusName] = useState('');
   const [newPriorityName, setNewPriorityName] = useState('');
 
-  // טעינת נתונים אם לא נטענו עדיין
   useEffect(() => {
     if (statuses.length === 0 || priorities.length === 0) {
       fetchTickets();

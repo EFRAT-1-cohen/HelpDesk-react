@@ -12,7 +12,6 @@ export function CreateTicket() {
   const { priorities, addTicket, fetchTickets, isLoading } = useTickets();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // טעינת עדיפויות אם לא נטענו עדיין
   useEffect(() => {
     if (priorities.length === 0) {
       fetchTickets();

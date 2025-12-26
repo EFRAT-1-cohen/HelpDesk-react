@@ -22,7 +22,7 @@ export function Header() {
     });
 
     if (result.isConfirmed) {
-      clearTickets(); // ניקוי הטיקטים מהמצב הגלובלי
+      clearTickets(); 
       logout();
       navigate('/login');
     }

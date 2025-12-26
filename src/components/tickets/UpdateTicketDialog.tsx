@@ -57,7 +57,7 @@ export function UpdateTicketDialog({
       priority_id: priorityId,
     };
     
-    // רק אם מנהל ויש הקצאה - נשלח את השדה
+    
     if (canAssign && assignedTo !== null) {
       data.assigned_to = assignedTo;
     }

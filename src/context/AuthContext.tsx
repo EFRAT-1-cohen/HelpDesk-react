@@ -2,21 +2,18 @@ import { createContext, useReducer, type ReactNode } from 'react';
 import { authService } from '../services/authService';
 import type { User } from '../types';
 
-// טיפוסים עבור ה-State
 interface AuthState {
   user: User | null;
   token: string | null;
   isLoading: boolean;
 }
 
-// טיפוסים עבור ה-Actions
 type AuthAction =
   | { type: 'LOGIN_START' }
   | { type: 'LOGIN_SUCCESS'; payload: { user: User; token: string } }
   | { type: 'LOGIN_FAILURE' }
   | { type: 'LOGOUT' };
 
-// המצב ההתחלתי - טעינה מ-localStorage
 const initialState: AuthState = {
   user: localStorage.getItem('user')
     ? JSON.parse(localStorage.getItem('user')!)
@@ -25,7 +22,6 @@ const initialState: AuthState = {
   isLoading: false,
 };
 
-// ה-Reducer - מנהל את כל השינויים ב-state
 function authReducer(state: AuthState, action: AuthAction): AuthState {
   switch (action.type) {
     case 'LOGIN_START':
@@ -46,7 +42,6 @@ function authReducer(state: AuthState, action: AuthAction): AuthState {
   }
 }
 
-// טיפוס ה-Context
 interface AuthContextType {
   user: User | null;
   token: string | null;
